@@ -1,0 +1,92 @@
+<?php
+
+use App\Http\Controllers\Admin\ActivityLogController;
+use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\UserImportController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\ChatController;
+use App\Http\Controllers\CourseController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Guests: login and password reset (FR-01, FR-02)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store']);
+
+    Route::get('/forgot-password', [PasswordResetController::class, 'request'])->name('password.request');
+    Route::post('/forgot-password', [PasswordResetController::class, 'email'])->name('password.email')->middleware('throttle:6,1');
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'edit'])->name('password.reset');
+    Route::post('/reset-password', [PasswordResetController::class, 'update'])->name('password.update');
+});
+
+// Language switcher, for guests and users (FR-32).
+Route::post('/locale/{locale}', LocaleController::class)->name('locale.switch');
+
+/*
+|--------------------------------------------------------------------------
+| Signed-in users
+|--------------------------------------------------------------------------
+*/
+Route::middleware('auth')->group(function () {
+    Route::redirect('/', '/dashboard');
+    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');                       // FR-28
+    Route::get('/calendar/events', [CalendarController::class, 'events'])->name('calendar.events');  // FR-29
+
+    // Profile (FR-04)
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'password'])->name('profile.password');
+    Route::delete('/profile/avatar', [ProfileController::class, 'destroyAvatar'])->name('profile.avatar.destroy');
+
+    // Notifications (FR-27)
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::get('/notifications/{id}/open', [NotificationController::class, 'open'])->name('notifications.open');
+    Route::post('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.readAll');
+
+    // Courses: list and course home. Member B extends these (FR-07 to FR-13, FR-33 to FR-35).
+    Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
+    Route::get('/courses/{course}', [CourseController::class, 'show'])->name('courses.show');
+
+    // Class chat (FR-36 to FR-38)
+    Route::prefix('/courses/{course}/chat')->name('courses.chat.')->controller(ChatController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/messages', 'messages')->name('messages');
+        Route::post('/', 'store')->name('store')->middleware('throttle:chat');
+        Route::post('/read', 'read')->name('read');
+        Route::patch('/{chatMessage}', 'update')->name('update')->scopeBindings();
+        Route::delete('/{chatMessage}', 'destroy')->name('destroy')->scopeBindings();
+        Route::post('/{chatMessage}/pin', 'pin')->name('pin')->scopeBindings();
+        Route::get('/{chatMessage}/file', 'file')->name('file')->scopeBindings();
+    });
+
+    /*
+    |----------------------------------------------------------------------
+    | Admin (FR-05, FR-06, FR-30, FR-31)
+    |----------------------------------------------------------------------
+    */
+    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/users/import', [UserImportController::class, 'create'])->name('users.import');
+        Route::post('/users/import', [UserImportController::class, 'store'])->name('users.import.store');
+        Route::get('/users/import/template', [UserImportController::class, 'template'])->name('users.import.template');
+        Route::post('/users/{user}/toggle-active', [UserController::class, 'toggleActive'])->name('users.toggle');
+        Route::resource('users', UserController::class)->except(['show', 'destroy']);
+
+        Route::get('/activity', [ActivityLogController::class, 'index'])->name('activity.index');
+
+        Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
+        Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+    });
+});

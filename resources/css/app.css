@@ -1,0 +1,187 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/*
+ | Moodie UI kit — iOS style, small corner radius (NFR-07).
+ | Colors follow Apple's system palette. Use the component classes below
+ | (.btn, .input, .card, .list-row, .badge …) so every screen looks the same.
+ */
+@theme {
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', Inter, 'Segoe UI', Roboto,
+        'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+    --color-ios-bg: #f2f2f7;          /* grouped background */
+    --color-ios-card: #ffffff;
+    --color-ios-fill: #e5e5ea;        /* tertiary fill, e.g. segmented controls */
+    --color-ios-fill-soft: #f2f2f7;
+    --color-ios-separator: #d1d1d6;
+    --color-ios-label: #1c1c1e;
+    --color-ios-secondary: #636366;   /* secondary label */
+    --color-ios-tertiary: #8e8e93;
+    --color-ios-blue: #007aff;
+    --color-ios-blue-dark: #0062cc;
+    --color-ios-green: #34c759;
+    --color-ios-red: #ff3b30;
+    --color-ios-orange: #ff9500;
+    --color-ios-yellow: #ffcc00;
+    --color-ios-indigo: #5856d6;
+    --color-ios-teal: #30b0c7;
+
+    --radius-ios: 8px;                /* cards */
+    --radius-ios-sm: 6px;             /* buttons, inputs */
+}
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        @apply bg-ios-bg text-ios-label;
+    }
+
+    [x-cloak],
+    [hidden] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    /* Buttons */
+    .btn {
+        @apply inline-flex items-center justify-center gap-1.5 rounded-ios-sm px-3.5 py-2 text-[15px] font-medium leading-5 transition select-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ios-blue;
+    }
+    .btn-sm {
+        @apply px-2.5 py-1.5 text-[13px];
+    }
+    .btn-primary {
+        @apply bg-ios-blue text-white hover:bg-ios-blue-dark;
+    }
+    .btn-secondary {
+        @apply bg-ios-fill text-ios-blue hover:bg-ios-separator;
+    }
+    .btn-danger {
+        @apply bg-ios-red/10 text-ios-red hover:bg-ios-red/20;
+    }
+    .btn-plain {
+        @apply px-2 text-ios-blue hover:bg-ios-blue/10;
+    }
+
+    /* Form controls */
+    .input {
+        @apply block w-full rounded-ios-sm border border-ios-separator bg-white px-3 py-2 text-[15px] text-ios-label placeholder:text-ios-tertiary focus:border-ios-blue focus:ring-3 focus:ring-ios-blue/20 focus:outline-none disabled:bg-ios-fill-soft;
+    }
+    .input-error {
+        @apply border-ios-red focus:border-ios-red focus:ring-ios-red/20;
+    }
+    .label {
+        @apply mb-1 block text-[13px] font-medium text-ios-secondary;
+    }
+    .hint {
+        @apply mt-1 text-[12px] text-ios-tertiary;
+    }
+    .error-text {
+        @apply mt-1 text-[12px] text-ios-red;
+    }
+    .checkbox {
+        @apply h-4 w-4 rounded border-ios-separator accent-ios-blue;
+    }
+
+    /* Surfaces */
+    .card {
+        @apply rounded-ios bg-ios-card shadow-[0_1px_2px_rgba(0,0,0,0.06)];
+    }
+    .card-body {
+        @apply p-4 sm:p-5;
+    }
+    .section-title {
+        @apply mb-2 px-1 text-[13px] font-medium tracking-wide text-ios-secondary uppercase;
+    }
+    .list-row {
+        @apply flex items-center gap-3 border-b border-ios-separator/70 px-4 py-3 last:border-b-0;
+    }
+    .list-row-link {
+        @apply transition hover:bg-ios-fill-soft;
+    }
+
+    /* Badges and segmented control */
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-[4px] px-1.5 py-0.5 text-[11px] font-semibold;
+    }
+    .badge-blue { @apply bg-ios-blue/10 text-ios-blue; }
+    .badge-green { @apply bg-ios-green/15 text-[#248a3d]; }
+    .badge-red { @apply bg-ios-red/10 text-ios-red; }
+    .badge-orange { @apply bg-ios-orange/15 text-[#c93400]; }
+    .badge-gray { @apply bg-ios-fill text-ios-secondary; }
+    .badge-indigo { @apply bg-ios-indigo/10 text-ios-indigo; }
+    .count-pill {
+        @apply inline-flex min-w-[18px] items-center justify-center rounded-full bg-ios-red px-1 text-[11px] leading-[18px] font-semibold text-white;
+    }
+
+    .segmented {
+        @apply inline-flex rounded-ios-sm bg-ios-fill p-0.5;
+    }
+    .segmented button,
+    .segmented a {
+        @apply rounded-[5px] px-2.5 py-1 text-[12px] font-medium text-ios-secondary transition hover:text-ios-label;
+    }
+    .segmented .is-active {
+        @apply bg-white text-ios-label shadow-[0_1px_2px_rgba(0,0,0,0.12)];
+    }
+
+    /* Tables */
+    .table {
+        @apply w-full text-left text-[14px];
+    }
+    .table th {
+        @apply border-b border-ios-separator px-4 py-2.5 text-[12px] font-medium tracking-wide text-ios-secondary uppercase;
+    }
+    .table td {
+        @apply border-b border-ios-separator/60 px-4 py-3 align-middle;
+    }
+    .table tr:last-child td {
+        @apply border-b-0;
+    }
+
+    /* Navigation */
+    .nav-link {
+        @apply rounded-ios-sm px-3 py-1.5 text-[14px] font-medium text-ios-secondary transition hover:bg-ios-fill-soft hover:text-ios-label;
+    }
+    .nav-link.is-active {
+        @apply text-ios-blue;
+    }
+    .tab-link {
+        @apply flex flex-1 flex-col items-center gap-0.5 pt-1.5 pb-1 text-[10px] font-medium text-ios-tertiary;
+    }
+    .tab-link.is-active {
+        @apply text-ios-blue;
+    }
+    .dropdown-panel {
+        @apply absolute right-0 z-40 mt-2 w-64 overflow-hidden rounded-ios border border-ios-separator/60 bg-white/95 shadow-lg backdrop-blur;
+    }
+    .dropdown-item {
+        @apply flex w-full items-center gap-2 px-4 py-2.5 text-left text-[14px] text-ios-label hover:bg-ios-fill-soft;
+    }
+
+    /* Chat (FR-36 to FR-38) */
+    .chat-bubble {
+        @apply max-w-[78%] rounded-[16px] px-3 py-2 text-[15px] leading-snug break-words whitespace-pre-wrap;
+    }
+    .chat-bubble a {
+        @apply underline underline-offset-2;
+    }
+    .chat-mine .chat-bubble {
+        @apply rounded-br-[4px] bg-ios-blue text-white;
+    }
+    .chat-theirs .chat-bubble {
+        @apply rounded-bl-[4px] bg-white text-ios-label shadow-[0_1px_1px_rgba(0,0,0,0.06)];
+    }
+    .chat-deleted .chat-bubble {
+        @apply bg-transparent text-ios-tertiary italic shadow-none ring-1 ring-ios-separator;
+    }
+}

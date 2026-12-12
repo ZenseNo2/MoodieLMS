@@ -1,0 +1,76 @@
+<?php
+
+/*
+| Indonesian validation messages for the rules Moodie uses. Add more as you need them;
+| anything missing falls back to English (APP_FALLBACK_LOCALE=en).
+*/
+return [
+    'accepted' => ':attribute harus diterima.',
+    'after' => ':attribute harus tanggal setelah :date.',
+    'after_or_equal' => ':attribute harus tanggal setelah atau sama dengan :date.',
+    'array' => ':attribute harus berupa daftar.',
+    'before' => ':attribute harus tanggal sebelum :date.',
+    'between' => [
+        'numeric' => ':attribute harus antara :min dan :max.',
+        'file' => ':attribute harus antara :min dan :max kilobita.',
+        'string' => ':attribute harus antara :min dan :max karakter.',
+    ],
+    'boolean' => ':attribute harus benar atau salah.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'current_password' => 'Kata sandi salah.',
+    'date' => ':attribute bukan tanggal yang valid.',
+    'email' => ':attribute harus alamat email yang valid.',
+    'exists' => ':attribute yang dipilih tidak valid.',
+    'file' => ':attribute harus berupa berkas.',
+    'image' => ':attribute harus berupa gambar.',
+    'in' => ':attribute yang dipilih tidak valid.',
+    'integer' => ':attribute harus bilangan bulat.',
+    'max' => [
+        'numeric' => ':attribute tidak boleh lebih dari :max.',
+        'file' => ':attribute tidak boleh lebih dari :max kilobita.',
+        'string' => ':attribute tidak boleh lebih dari :max karakter.',
+        'array' => ':attribute tidak boleh lebih dari :max item.',
+    ],
+    'mimes' => ':attribute harus berkas bertipe: :values.',
+    'mimetypes' => ':attribute harus berkas bertipe: :values.',
+    'min' => [
+        'numeric' => ':attribute minimal :min.',
+        'file' => ':attribute minimal :min kilobita.',
+        'string' => ':attribute minimal :min karakter.',
+        'array' => ':attribute minimal :min item.',
+    ],
+    'numeric' => ':attribute harus berupa angka.',
+    'password' => [
+        'letters' => ':attribute harus berisi setidaknya satu huruf.',
+        'mixed' => ':attribute harus berisi huruf besar dan huruf kecil.',
+        'numbers' => ':attribute harus berisi setidaknya satu angka.',
+        'symbols' => ':attribute harus berisi setidaknya satu simbol.',
+        'uncompromised' => ':attribute ini pernah bocor. Pilih :attribute lain.',
+    ],
+    'regex' => 'Format :attribute tidak valid.',
+    'required' => ':attribute wajib diisi.',
+    'required_if' => ':attribute wajib diisi jika :other adalah :value.',
+    'required_with' => ':attribute wajib diisi jika ada :values.',
+    'required_without' => ':attribute wajib diisi jika :values kosong.',
+    'string' => ':attribute harus berupa teks.',
+    'unique' => ':attribute sudah dipakai.',
+    'uploaded' => ':attribute gagal diunggah.',
+    'url' => 'Format :attribute tidak valid.',
+
+    'attributes' => [
+        'nrp_nip' => 'NRP/NIP',
+        'name' => 'nama',
+        'email' => 'email',
+        'password' => 'kata sandi',
+        'current_password' => 'kata sandi saat ini',
+        'role' => 'peran',
+        'locale' => 'bahasa',
+        'avatar' => 'foto',
+        'body' => 'pesan',
+        'file' => 'berkas',
+        'site_name' => 'nama situs',
+        'current_semester' => 'semester berjalan',
+        'logo' => 'logo',
+        'default_password' => 'kata sandi bawaan',
+    ],
+];
