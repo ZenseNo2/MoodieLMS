@@ -72,6 +72,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/{chatMessage}/file', 'file')->name('file')->scopeBindings();
     });
 
+    // Assignments, quizzes and grades (FR-14 to FR-24, Member C)
+    require __DIR__.'/assessments.php';
+
     /*
     |----------------------------------------------------------------------
     | Admin (FR-05, FR-06, FR-30, FR-31)

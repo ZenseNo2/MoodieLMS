@@ -33,6 +33,7 @@
                         <span class="badge badge-gray">{{ $loop->iteration }}</span>
                         <p class="flex-1 text-[15px] font-medium">{{ $section->title }}</p>
                     </div>
+                    @include('courses._activities', ['section' => $section])
                 @empty
                     <x-empty icon="list" :title="__('No sections yet')" />
                 @endforelse

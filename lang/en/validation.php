@@ -197,6 +197,14 @@ return [
     |
     */
 
-    'attributes' => [],
+    'attributes' => [
+        // Member C: assignments, quizzes and grades
+        'section_id' => 'section',
+        'open_at' => 'open time',
+        'due_at' => 'due date',
+        'max_score' => 'maximum score',
+        'allowed_types' => 'file types',
+        'allowed_types.*' => 'file type',
+    ],
 
 ];

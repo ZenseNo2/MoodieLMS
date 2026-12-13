@@ -28,7 +28,11 @@ class CourseController extends Controller
     {
         $this->authorize('view', $course);
 
-        $course->load(['lecturers:id,name', 'sections', 'announcements' => fn ($q) => $q->limit(3)->with('author:id,name')]);
+        $course->load([
+            'lecturers:id,name', 'sections',
+            'sections.assignments' => fn ($q) => $q->orderBy('id'),   // Member C: listed under each section
+            'announcements' => fn ($q) => $q->limit(3)->with('author:id,name'),
+        ]);
 
         return view('courses.show', [
             'course' => $course,

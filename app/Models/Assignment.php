@@ -27,4 +27,39 @@ class Assignment extends Model
     {
         return $this->hasMany(Submission::class);
     }
+
+    // ---- Status (FR-14) ------------------------------------------------------
+
+    /** Students can see and submit once the open time has passed (or when there is none). */
+    public function hasOpened(): bool
+    {
+        return $this->open_at === null || $this->open_at->isPast();
+    }
+
+    public function isPastDue(): bool
+    {
+        return $this->due_at !== null && $this->due_at->isPast();
+    }
+
+    /**
+     * File extensions students may upload. Empty `allowed_types` means every type in config('moodie.assignments.file_types').
+     *
+     * @return list<string>
+     */
+    public function allowedExtensions(): array
+    {
+        $chosen = array_values(array_filter(explode(',', (string) $this->allowed_types)));
+
+        return $chosen ?: config('moodie.assignments.file_types');
+    }
+
+    /** Short label for lists: "Opens …", "Due …" or "No due date". */
+    public function timingLabel(): string
+    {
+        if (! $this->hasOpened()) {
+            return __('Opens :date', ['date' => local_time($this->open_at)]);
+        }
+
+        return $this->due_at ? __('Due :date', ['date' => local_time($this->due_at)]) : __('No due date');
+    }
 }
