@@ -11,6 +11,9 @@
             <p class="truncate text-[15px]">{{ $assignment->title }}</p>
             <p class="text-[13px] text-ios-secondary">{{ __('Assignment') }} · {{ $assignment->timingLabel() }}</p>
         </div>
+        @if ($assignment->submitted)
+            <span class="badge badge-green"><x-icon name="check" class="h-3 w-3" /> {{ __('Submitted') }}</span>
+        @endif
         <x-icon name="chevron-right" class="h-4 w-4 shrink-0 text-ios-tertiary" />
     </a>
 @endforeach

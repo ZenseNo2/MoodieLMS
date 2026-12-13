@@ -53,6 +53,19 @@ class Assignment extends Model
         return $chosen ?: config('moodie.assignments.file_types');
     }
 
+    /** Extensions for the upload rule: allowing .jpg also accepts .jpeg. */
+    public function uploadExtensions(): array
+    {
+        $extensions = $this->allowedExtensions();
+
+        return in_array('jpg', $extensions, true) ? [...$extensions, 'jpeg'] : $extensions;
+    }
+
+    public function submissionFor(User $user): ?Submission
+    {
+        return $this->submissions()->where('user_id', $user->id)->first();
+    }
+
     /** Short label for lists: "Opens …", "Due …" or "No due date". */
     public function timingLabel(): string
     {

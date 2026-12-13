@@ -1,4 +1,4 @@
-{{-- One assignment (FR-14). Part 2 adds the student's submission box, part 3 the lecturer's submission list. --}}
+{{-- One assignment (FR-14) with the student's own submission (FR-15). --}}
 <x-layouts.app :title="$assignment->title">
     <x-page-header :title="$assignment->title" :back="route('courses.show', $course)"
                    :subtitle="$course->code.' · '.$assignment->section->title">
@@ -27,6 +27,10 @@
                     <p class="text-[15px] text-ios-secondary">{{ __('No instructions.') }}</p>
                 @endif
             </div>
+
+            @if ($canSubmit)
+                @include('assignments._submission')
+            @endif
         </section>
 
         <section>
@@ -58,6 +62,12 @@
                     <span class="shrink-0 text-[14px] text-ios-secondary">{{ __('File types') }}</span>
                     <span class="text-right text-[14px]">{{ collect($assignment->allowedExtensions())->map(fn ($t) => '.'.$t)->join(', ') }}</span>
                 </div>
+                @if ($canManage)
+                    <div class="list-row justify-between">
+                        <span class="text-[14px] text-ios-secondary">{{ __('Submitted') }}</span>
+                        <span class="text-[14px] tabular-nums">{{ __(':done of :total students', ['done' => $submittedCount, 'total' => $studentCount]) }}</span>
+                    </div>
+                @endif
             </div>
         </section>
     </div>

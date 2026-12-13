@@ -81,5 +81,6 @@ return [
         'max_score' => 'nilai maksimum',
         'allowed_types' => 'jenis berkas',
         'allowed_types.*' => 'jenis berkas',
+        'text' => 'teks jawaban',
     ],
 ];

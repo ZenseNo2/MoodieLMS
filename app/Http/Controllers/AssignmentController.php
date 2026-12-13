@@ -9,6 +9,7 @@ use App\Support\CourseNotifier;
 use App\Support\FormTime;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -50,12 +51,19 @@ class AssignmentController extends Controller
     {
         $this->authorize('view', $course);
 
+        $user = $request->user();
         $assignment->load('section');
+        $canManage = $user->can('manage', $course);
+        $canSubmit = $user->can('submit', $assignment);
 
         return view('assignments.show', [
             'course' => $course,
             'assignment' => $assignment,
-            'canManage' => $request->user()->can('manage', $course),
+            'canManage' => $canManage,
+            'canSubmit' => $canSubmit,
+            'submission' => $canSubmit ? $assignment->submissionFor($user) : null,
+            'submittedCount' => $canManage ? $assignment->submissions()->count() : null,
+            'studentCount' => $canManage ? $course->students()->count() : null,
         ]);
     }
 
@@ -83,7 +91,8 @@ class AssignmentController extends Controller
         $this->authorize('manage', $course);
 
         $title = $assignment->title;
-        $assignment->delete();
+        $assignment->delete();                                            // submissions go with it (cascade)
+        Storage::disk('local')->deleteDirectory('submissions/'.$assignment->id);
 
         activity('assignment.deleted', null, 'Deleted assignment '.$title);
 

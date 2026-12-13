@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\SubmissionController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -12,3 +13,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::resource('courses.assignments', AssignmentController::class)->except('index')->scoped();
+
+// Submissions (FR-15)
+Route::scopeBindings()->prefix('/courses/{course}/assignments/{assignment}')->name('courses.assignments.')->group(function () {
+    Route::post('/submission', [SubmissionController::class, 'store'])->name('submit');
+    Route::get('/submissions/{submission}/file', [SubmissionController::class, 'file'])->name('submissions.file');
+});
