@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\Enrollment;
+use App\Models\Whiteboard;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -13,7 +14,7 @@ use Illuminate\View\View;
 
 /**
  * Courses (FR-07, FR-09): list, create, edit, hide and archive, and the course home with
- * its sections and materials (FR-08, FR-12) and the latest announcements (FR-25).
+ * whiteboard (FR-33), sections and materials (FR-08, FR-12), announcements (FR-25).
  */
 class CourseController extends Controller
 {
@@ -56,6 +57,7 @@ class CourseController extends Controller
         $course = DB::transaction(function () use ($data, $user) {
             $course = Course::create($data + ['created_by' => $user->id]);
             $course->members()->attach($user->id, ['role_in_course' => Enrollment::ROLE_LECTURER, 'enrolled_at' => now()]);
+            Whiteboard::create(['course_id' => $course->id]);
 
             return $course;
         });
@@ -86,6 +88,7 @@ class CourseController extends Controller
 
         return view('courses.show', [
             'course' => $course,
+            'board' => $course->whiteboard()->firstOrCreate([]),
             'unreadChat' => $course->unreadChatCountFor($request->user()),
             'canManage' => $canManage,
         ]);

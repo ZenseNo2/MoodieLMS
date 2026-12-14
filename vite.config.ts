@@ -5,8 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: lazyPlugins(() => [
         laravel({
-            // chat.js and calendar.js load only on their pages. Member B: add resources/js/whiteboard.js here.
-            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/chat.js', 'resources/js/calendar.js'],
+            // chat.js, calendar.js and whiteboard.js load only on their pages.
+            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/chat.js', 'resources/js/calendar.js', 'resources/js/whiteboard.js'],
             refresh: true,
         }),
         tailwindcss(),

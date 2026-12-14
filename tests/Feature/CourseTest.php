@@ -6,6 +6,7 @@ use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Section;
 use App\Models\User;
+use App\Models\Whiteboard;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -46,7 +47,7 @@ class CourseTest extends TestCase
         ], $overrides);
     }
 
-    public function test_lecturer_creates_a_course_and_becomes_its_lecturer(): void
+    public function test_lecturer_creates_a_course_and_becomes_its_lecturer_with_a_whiteboard(): void
     {
         $this->actingAs($this->lecturer)->get('/courses/create')->assertOk();
 
@@ -56,6 +57,7 @@ class CourseTest extends TestCase
         $response->assertRedirect('/courses/'.$course->id);
         $this->assertTrue($course->hasLecturer($this->lecturer));
         $this->assertSame($this->lecturer->id, $course->created_by);
+        $this->assertTrue(Whiteboard::where('course_id', $course->id)->exists());
         $this->actingAs($this->lecturer)->get('/courses/'.$course->id)->assertOk()->assertSee('Kecerdasan Buatan');
     }
 

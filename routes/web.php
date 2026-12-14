@@ -18,6 +18,7 @@ use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SectionController;
+use App\Http\Controllers\WhiteboardController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -94,6 +95,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/forum/{forumPost}', [ForumController::class, 'show'])->name('forum.show');
         Route::post('/forum/{forumPost}/replies', [ForumController::class, 'reply'])->name('forum.reply');
         Route::delete('/forum/{forumPost}', [ForumController::class, 'destroy'])->name('forum.destroy');
+
+        // Whiteboard (FR-33 to FR-35)
+        Route::get('/board', [WhiteboardController::class, 'show'])->name('board.show');
+        Route::put('/board', [WhiteboardController::class, 'update'])->name('board.update');
+        Route::post('/board/lock', [WhiteboardController::class, 'lock'])->name('board.lock');
+        Route::post('/board/clear', [WhiteboardController::class, 'clear'])->name('board.clear');
     });
     Route::resource('courses.materials', MaterialController::class)->except('index')->scoped();
 

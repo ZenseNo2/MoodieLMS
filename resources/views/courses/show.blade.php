@@ -1,9 +1,11 @@
 {{--
-    Course home: sections with materials (FR-08, FR-12, FR-13), assignments and quizzes from Member C
-    (courses._activities) and the latest announcements (FR-25).
-    The whiteboard placeholder is replaced in a later step (FR-33).
+    Course home: whiteboard as title board (FR-33), sections with materials (FR-08, FR-12, FR-13),
+    assignments and quizzes from Member C (courses._activities) and the latest announcements (FR-25).
 --}}
 <x-layouts.app :title="$course->name">
+    <x-slot:head>
+        @vite('resources/js/whiteboard.js')
+    </x-slot:head>
 
     <x-page-header :title="$course->name" :back="route('courses.index')"
                    :subtitle="$course->code.' · '.$course->semester.' · '.($course->lecturers->pluck('name')->join(', ') ?: __('No lecturer yet'))">
@@ -32,15 +34,8 @@
         <p class="mb-4 max-w-3xl text-[15px] whitespace-pre-line text-ios-secondary">{{ $course->description }}</p>
     @endif
 
-    {{-- Title board placeholder (FR-33, Member B) --}}
-    <section class="mb-6">
-        <div class="card flex aspect-[16/6] min-h-48 items-center justify-center border border-dashed border-ios-separator bg-white/60">
-            <div class="text-center text-ios-tertiary">
-                <x-icon name="board" class="mx-auto h-8 w-8" />
-                <p class="mt-2 text-[14px]">{{ __('Class whiteboard goes here') }}</p>
-            </div>
-        </div>
-    </section>
+    {{-- Title board (FR-33 to FR-35) --}}
+    @include('courses._whiteboard')
 
     <div class="grid gap-6 lg:grid-cols-3">
         <section class="lg:col-span-2">
@@ -110,7 +105,6 @@
                                 <a href="{{ route('courses.materials.create', [$course, 'section' => $section->id, 'type' => 'page']) }}" class="btn btn-plain btn-sm"><x-icon name="book" class="h-4 w-4" /> {{ __('Text page') }}</a>
                             </div>
                         @endif
-
                     </div>
                 @empty
                     <div class="card"><x-empty icon="list" :title="__('No sections yet')" /></div>
