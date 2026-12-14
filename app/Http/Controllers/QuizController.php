@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use App\Models\Quiz;
 use App\Notifications\CourseActivityNotification;
+use App\Services\QuizAttemptService;
 use App\Support\CourseNotifier;
 use App\Support\FormTime;
 use Illuminate\Http\RedirectResponse;
@@ -14,8 +15,8 @@ use Illuminate\View\View;
 
 /**
  * Quizzes inside course sections (FR-20): settings and the quiz page.
- * Questions come from the course question bank; see QuizQuestionController.
- * Taking a quiz is in part 6 (QuizAttemptController).
+ * Questions come from the course question bank (QuizQuestionController);
+ * students take the quiz through QuizAttemptController.
  */
 class QuizController extends Controller
 {
@@ -49,12 +50,18 @@ class QuizController extends Controller
             ->with('status', __('Quiz created. Now add questions from the bank.'));
     }
 
-    public function show(Request $request, Course $course, Quiz $quiz): View
+    public function show(Request $request, Course $course, Quiz $quiz, QuizAttemptService $attempts): View
     {
         $this->authorize('view', $course);
 
-        $canManage = $request->user()->can('manage', $course);
+        $user = $request->user();
+        $canManage = $user->can('manage', $course);
+        $canAttempt = $user->can('attempt', $quiz);
         $quiz->load('section');
+
+        if ($canAttempt) {
+            $attempts->finishOverdue($quiz, $user);      // time ran out while they were away
+        }
 
         return view('quizzes.show', [
             'course' => $course,
@@ -64,6 +71,10 @@ class QuizController extends Controller
             'questions' => $canManage ? $quiz->questions()->with('options')->get() : collect(),
             'questionCount' => $quiz->questions()->count(),
             'totalPoints' => $quiz->totalPoints(),
+            // The signed-in student's attempts (FR-20)
+            'canAttempt' => $canAttempt,
+            'myAttempts' => $canAttempt ? $quiz->attempts()->where('user_id', $user->id)->oldest('id')->get() : collect(),
+            'startBlockedBy' => $canAttempt ? $attempts->cannotStartReason($quiz, $user) : null,
         ]);
     }
 

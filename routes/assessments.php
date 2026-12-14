@@ -3,6 +3,7 @@
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\GradingController;
 use App\Http\Controllers\QuestionController;
+use App\Http\Controllers\QuizAttemptController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\QuizQuestionController;
 use App\Http\Controllers\SubmissionController;
@@ -41,4 +42,13 @@ Route::scopeBindings()->prefix('/courses/{course}/quizzes/{quiz}/questions')->na
         Route::post('/', 'store')->name('store');
         Route::delete('/{question}', 'destroy')->name('destroy');
         Route::post('/{question}/move', 'move')->name('move');
+    });
+
+// Taking a quiz (FR-18, FR-20)
+Route::scopeBindings()->prefix('/courses/{course}/quizzes/{quiz}/attempts')->name('courses.quizzes.attempts.')
+    ->controller(QuizAttemptController::class)->group(function () {
+        Route::post('/', 'store')->name('store');
+        Route::get('/preview', 'preview')->name('preview');
+        Route::get('/{attempt}', 'show')->name('show');
+        Route::post('/{attempt}', 'save')->name('save');
     });

@@ -27,6 +27,9 @@
             <p class="truncate text-[15px]">{{ $quiz->title }}</p>
             <p class="text-[13px] text-ios-secondary">{{ __('Quiz') }} · {{ $quiz->timingLabel() }}</p>
         </div>
+        @if ($quiz->submitted)
+            <span class="badge badge-green"><x-icon name="check" class="h-3 w-3" /> {{ __('Done') }}</span>
+        @endif
         <x-icon name="chevron-right" class="h-4 w-4 shrink-0 text-ios-tertiary" />
     </a>
 @endforeach

@@ -1,4 +1,4 @@
-{{-- One quiz (FR-20): details for everyone, the question list for lecturers. --}}
+{{-- One quiz (FR-17): details for everyone, the student's attempts, the question list for lecturers. --}}
 @use('App\Models\Question')
 @use('App\Support\Score')
 <x-layouts.app :title="$quiz->title">
@@ -8,6 +8,11 @@
                 <a href="{{ route('courses.quizzes.questions.index', [$course, $quiz]) }}" class="btn btn-primary">
                     <x-icon name="list" class="h-4 w-4" /> {{ __('Questions') }} <span class="tabular-nums opacity-80">{{ $questionCount }}</span>
                 </a>
+                @if ($questionCount > 0)
+                    <a href="{{ route('courses.quizzes.attempts.preview', [$course, $quiz]) }}" class="btn btn-secondary">
+                        <x-icon name="search" class="h-4 w-4" /> {{ __('Preview') }}
+                    </a>
+                @endif
                 <a href="{{ route('courses.quizzes.edit', [$course, $quiz]) }}" class="btn btn-secondary">
                     <x-icon name="pencil" class="h-4 w-4" /> {{ __('Edit') }}
                 </a>
@@ -23,6 +28,10 @@
 
     <div class="grid gap-6 lg:grid-cols-3">
         <section class="lg:col-span-2">
+            @if ($canAttempt)
+                @include('quizzes._student-panel')
+            @endif
+
             @if (filled($quiz->description))
                 <h2 class="section-title">{{ __('Description') }}</h2>
                 <div class="card card-body mb-6">

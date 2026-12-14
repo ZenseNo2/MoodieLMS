@@ -37,7 +37,7 @@
     <label class="flex items-center gap-2 text-[14px] sm:col-span-2">
         <input type="hidden" name="shuffle" value="0">
         <input type="checkbox" name="shuffle" value="1" class="checkbox" @checked(old('shuffle', $quiz->shuffle))>
-        {{ __('Shuffle the question order for each attempt') }}
+        {{ __('Shuffle the questions and answer options for each attempt') }}
     </label>
 </div>
 

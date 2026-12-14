@@ -33,7 +33,8 @@ class CourseController extends Controller
             // Member C: assignments under each section, with "submitted" for the signed-in student
             'sections.assignments' => fn ($q) => $q->orderBy('id')
                 ->withExists(['submissions as submitted' => fn ($s) => $s->where('user_id', $request->user()->id)]),
-            'sections.quizzes' => fn ($q) => $q->orderBy('id'),
+            'sections.quizzes' => fn ($q) => $q->orderBy('id')
+                ->withExists(['attempts as submitted' => fn ($a) => $a->where('user_id', $request->user()->id)->whereNotNull('finished_at')]),
             'announcements' => fn ($q) => $q->limit(3)->with('author:id,name'),
         ]);
 
