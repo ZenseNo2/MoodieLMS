@@ -1,5 +1,19 @@
-{{-- The signed-in student's submission and the hand-in form (FR-15). Needs $course, $assignment, $submission. --}}
+{{-- The signed-in student's submission, grade (FR-16) and the hand-in form (FR-15). Needs $course, $assignment, $submission. --}}
+@use('App\Support\Score')
 <h2 class="section-title mt-6">{{ __('Your submission') }}</h2>
+
+@if ($submission?->isGraded())
+    <div class="card card-body mb-3">
+        <div class="flex items-baseline justify-between gap-3">
+            <p class="text-[15px] font-semibold">{{ __('Your grade') }}</p>
+            <p class="text-[22px] font-bold tabular-nums">{{ Score::outOf($submission->score, $assignment->max_score) }}</p>
+        </div>
+        @if (filled($submission->feedback))
+            <p class="mt-2 text-[15px] whitespace-pre-line text-ios-secondary">{{ $submission->feedback }}</p>
+        @endif
+        <p class="hint mt-2">{{ __('Graded by :name on :date.', ['name' => $submission->grader?->name ?? '–', 'date' => local_time($submission->graded_at)]) }}</p>
+    </div>
+@endif
 
 @if ($submission)
     <div class="card overflow-hidden">

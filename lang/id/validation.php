@@ -82,5 +82,7 @@ return [
         'allowed_types' => 'jenis berkas',
         'allowed_types.*' => 'jenis berkas',
         'text' => 'teks jawaban',
+        'score' => 'nilai',
+        'feedback' => 'umpan balik',
     ],
 ];

@@ -61,8 +61,9 @@ class AssignmentController extends Controller
             'assignment' => $assignment,
             'canManage' => $canManage,
             'canSubmit' => $canSubmit,
-            'submission' => $canSubmit ? $assignment->submissionFor($user) : null,
+            'submission' => $canSubmit ? $assignment->submissionFor($user)?->load('grader:id,name') : null,
             'submittedCount' => $canManage ? $assignment->submissions()->count() : null,
+            'ungradedCount' => $canManage ? $assignment->submissions()->whereNull('graded_at')->count() : null,
             'studentCount' => $canManage ? $course->students()->count() : null,
         ]);
     }

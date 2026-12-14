@@ -4,6 +4,10 @@
                    :subtitle="$course->code.' · '.$assignment->section->title">
         @if ($canManage)
             <x-slot:actions>
+                <a href="{{ route('courses.assignments.submissions.index', [$course, $assignment]) }}" class="btn btn-primary">
+                    <x-icon name="check" class="h-4 w-4" /> {{ __('Submissions') }}
+                    <span class="tabular-nums opacity-80">{{ $submittedCount }}</span>
+                </a>
                 <a href="{{ route('courses.assignments.edit', [$course, $assignment]) }}" class="btn btn-secondary">
                     <x-icon name="pencil" class="h-4 w-4" /> {{ __('Edit') }}
                 </a>
@@ -63,10 +67,19 @@
                     <span class="text-right text-[14px]">{{ collect($assignment->allowedExtensions())->map(fn ($t) => '.'.$t)->join(', ') }}</span>
                 </div>
                 @if ($canManage)
-                    <div class="list-row justify-between">
+                    <a href="{{ route('courses.assignments.submissions.index', [$course, $assignment]) }}" class="list-row list-row-link justify-between">
                         <span class="text-[14px] text-ios-secondary">{{ __('Submitted') }}</span>
-                        <span class="text-[14px] tabular-nums">{{ __(':done of :total students', ['done' => $submittedCount, 'total' => $studentCount]) }}</span>
-                    </div>
+                        <span class="flex items-center gap-1 text-[14px] tabular-nums text-ios-blue">
+                            {{ __(':done of :total students', ['done' => $submittedCount, 'total' => $studentCount]) }}
+                            <x-icon name="chevron-right" class="h-4 w-4" />
+                        </span>
+                    </a>
+                    @if ($ungradedCount > 0)
+                        <a href="{{ route('courses.assignments.submissions.index', [$course, $assignment, 'filter' => 'ungraded']) }}" class="list-row list-row-link justify-between">
+                            <span class="text-[14px] text-ios-secondary">{{ __('To grade') }}</span>
+                            <span class="count-pill">{{ $ungradedCount }}</span>
+                        </a>
+                    @endif
                 @endif
             </div>
         </section>
