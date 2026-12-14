@@ -1,0 +1,26 @@
+<?php
+
+use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\GradingController;
+use App\Http\Controllers\SubmissionController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Assignments, quizzes and grades (FR-14 to FR-24, Member C)
+|--------------------------------------------------------------------------
+| Loaded inside the `auth` group of routes/web.php, so every route here needs a signed-in user.
+| Scoped bindings make /courses/1/assignments/9 a 404 when assignment 9 belongs to another course.
+*/
+
+Route::resource('courses.assignments', AssignmentController::class)->except('index')->scoped();
+
+// Submissions (FR-15) and grading them (FR-16)
+Route::scopeBindings()->prefix('/courses/{course}/assignments/{assignment}')->name('courses.assignments.')->group(function () {
+    Route::post('/submission', [SubmissionController::class, 'store'])->name('submit');
+    Route::get('/submissions/{submission}/file', [SubmissionController::class, 'file'])->name('submissions.file');
+
+    Route::get('/submissions', [GradingController::class, 'index'])->name('submissions.index');
+    Route::get('/submissions/{submission}', [GradingController::class, 'show'])->name('submissions.show');
+    Route::put('/submissions/{submission}/grade', [GradingController::class, 'update'])->name('submissions.grade');
+});

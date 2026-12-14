@@ -72,5 +72,17 @@ return [
         'current_semester' => 'semester berjalan',
         'logo' => 'logo',
         'default_password' => 'kata sandi bawaan',
+        // Member C: assignments, quizzes and grades
+        'section_id' => 'bagian',
+        'title' => 'judul',
+        'instructions' => 'instruksi',
+        'open_at' => 'waktu dibuka',
+        'due_at' => 'tenggat',
+        'max_score' => 'nilai maksimum',
+        'allowed_types' => 'jenis berkas',
+        'allowed_types.*' => 'jenis berkas',
+        'text' => 'teks jawaban',
+        'score' => 'nilai',
+        'feedback' => 'umpan balik',
     ],
 ];

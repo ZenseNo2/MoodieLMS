@@ -35,4 +35,13 @@ return [
     */
     'email_notifications' => (bool) env('MOODIE_EMAIL_NOTIFICATIONS', false),
 
+    /*
+    | Assignments (FR-14 to FR-16). Lecturers pick the allowed file types per assignment from this list.
+    */
+    'assignments' => [
+        'file_types' => ['pdf', 'doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'zip', 'rar', 'txt', 'jpg', 'png'],
+        'max_file_kb' => (int) env('MOODIE_SUBMISSION_MAX_FILE_KB', 20480),   // 20 MB, below the 25 MB PHP limit
+        'max_score' => 1000,
+    ],
+
 ];

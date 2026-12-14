@@ -28,7 +28,13 @@ class CourseController extends Controller
     {
         $this->authorize('view', $course);
 
-        $course->load(['lecturers:id,name', 'sections', 'announcements' => fn ($q) => $q->limit(3)->with('author:id,name')]);
+        $course->load([
+            'lecturers:id,name', 'sections',
+            // Member C: assignments under each section, with "submitted" for the signed-in student
+            'sections.assignments' => fn ($q) => $q->orderBy('id')
+                ->withExists(['submissions as submitted' => fn ($s) => $s->where('user_id', $request->user()->id)]),
+            'announcements' => fn ($q) => $q->limit(3)->with('author:id,name'),
+        ]);
 
         return view('courses.show', [
             'course' => $course,

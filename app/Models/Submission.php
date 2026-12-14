@@ -36,4 +36,15 @@ class Submission extends Model
     {
         return $this->belongsTo(User::class, 'graded_by');
     }
+
+    public function hasFile(): bool
+    {
+        return $this->file_path !== null;
+    }
+
+    /** Graded work is final: the student can no longer replace it (FR-15, FR-16). */
+    public function isGraded(): bool
+    {
+        return $this->graded_at !== null;
+    }
 }
