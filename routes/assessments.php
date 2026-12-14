@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\GradingController;
+use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\SubmissionController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,3 +25,8 @@ Route::scopeBindings()->prefix('/courses/{course}/assignments/{assignment}')->na
     Route::get('/submissions/{submission}', [GradingController::class, 'show'])->name('submissions.show');
     Route::put('/submissions/{submission}/grade', [GradingController::class, 'update'])->name('submissions.grade');
 });
+
+// Question bank (FR-17)
+Route::resource('courses.questions', QuestionController::class)->except('show')->scoped();
+Route::post('/courses/{course}/questions/{question}/duplicate', [QuestionController::class, 'duplicate'])
+    ->name('courses.questions.duplicate')->scopeBindings();

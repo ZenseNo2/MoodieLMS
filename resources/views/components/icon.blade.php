@@ -32,6 +32,7 @@
         'shield' => 'M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z',
         'file' => 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Zm0 0v5h5',
         'lock' => 'M7 11V8a5 5 0 0 1 10 0v3M6 11h12v10H6V11Z',
+        'copy' => 'M9 9h11v11H9V9Zm-4 6H4V4h11v1',
     ];
 @endphp
 <svg {{ $attributes->merge(['class' => $class]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
