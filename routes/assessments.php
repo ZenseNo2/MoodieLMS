@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\GradebookController;
 use App\Http\Controllers\GradingController;
 use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\QuizAttemptController;
@@ -53,3 +54,7 @@ Route::scopeBindings()->prefix('/courses/{course}/quizzes/{quiz}/attempts')->nam
         Route::get('/{attempt}', 'show')->name('show');
         Route::post('/{attempt}', 'save')->name('save');
     });
+
+// Grades (FR-22 to FR-24): lecturers see everyone and export, students see their own
+Route::get('/courses/{course}/grades', [GradebookController::class, 'index'])->name('courses.grades.index');
+Route::get('/courses/{course}/grades/export', [GradebookController::class, 'export'])->name('courses.grades.export');
