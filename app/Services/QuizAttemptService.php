@@ -13,7 +13,7 @@ use Random\Engine\Mt19937;
 use Random\Randomizer;
 
 /**
- * Rules for taking a quiz (FR-18 to FR-20):
+ * Rules for taking a quiz (FR-17, FR-18, FR-20):
  *  - a student starts an attempt while the quiz is open and attempts are left; an unfinished attempt is resumed
  *  - answers are saved as the student works (autosave), only for this quiz's questions and options
  *  - the deadline is the earlier of "started + time limit" and the quiz closing time, plus a short grace period

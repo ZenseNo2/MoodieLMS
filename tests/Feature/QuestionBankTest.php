@@ -13,7 +13,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-/** The course question bank (FR-17). */
+/** The course question bank (FR-21). */
 class QuestionBankTest extends TestCase
 {
     use RefreshDatabase;

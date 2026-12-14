@@ -47,4 +47,10 @@ class Submission extends Model
     {
         return $this->graded_at !== null;
     }
+
+    /** Students may resubmit until the due date, as long as it is not graded yet (FR-15). */
+    public function canBeReplaced(): bool
+    {
+        return ! $this->isGraded() && ! $this->assignment->isPastDue();
+    }
 }

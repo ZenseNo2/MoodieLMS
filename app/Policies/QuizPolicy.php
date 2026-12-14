@@ -7,7 +7,7 @@ use App\Models\Quiz;
 use App\Models\User;
 
 /**
- * Who may take a quiz (FR-20). Managing quizzes uses CoursePolicy@manage.
+ * Who may take a quiz (FR-17). Managing quizzes uses CoursePolicy@manage.
  * In Blade: @can('attempt', $quiz)
  */
 class QuizPolicy

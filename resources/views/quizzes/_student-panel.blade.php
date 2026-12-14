@@ -1,4 +1,4 @@
-{{-- The signed-in student's attempts and the start / continue button (FR-20). --}}
+{{-- The signed-in student's attempts and the start / continue button (FR-17). --}}
 @use('App\Support\Score')
 @php
     $inProgress = $myAttempts->first(fn ($a) => ! $a->isFinished());

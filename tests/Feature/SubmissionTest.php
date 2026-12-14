@@ -211,4 +211,55 @@ class SubmissionTest extends TestCase
         Storage::disk('local')->assertMissing($path);
         $this->assertDatabaseCount('submissions', 0);
     }
+
+    public function test_resubmitting_is_only_possible_until_the_due_date(): void
+    {
+        $this->submit($this->student, ['text' => 'Versi tepat waktu']);
+        $this->travelTo($this->assignment->due_at->copy()->addMinute());
+
+        $this->submit($this->student, ['text' => 'Versi setelah tenggat'])->assertSessionHas('error');
+        $this->assertSame('Versi tepat waktu', Submission::firstOrFail()->text);
+        $this->assertFalse(Submission::firstOrFail()->is_late);
+
+        $this->actingAs($this->student)->get($this->url())
+            ->assertSee(__('The due date has passed, so your submission can no longer be changed.'))
+            ->assertDontSee(__('Replace your submission'));
+
+        // Someone who has not handed in yet can still do so once, marked late.
+        $this->submit($this->classmate, ['text' => 'Terlambat'])->assertSessionHasNoErrors();
+        $this->assertTrue(Submission::where('user_id', $this->classmate->id)->firstOrFail()->is_late);
+    }
+
+    public function test_file_content_must_match_an_allowed_type(): void
+    {
+        // A real file named .pdf whose content is plain text (fake uploads only look at the name).
+        $path = tempnam(sys_get_temp_dir(), 'upl');
+        file_put_contents($path, "just text, not a pdf\nsecond line\n");
+        $disguised = new UploadedFile($path, 'tugas.pdf', null, null, true);
+
+        $this->submit($this->student, ['file' => $disguised])->assertSessionHasErrors('file');
+        $this->assertDatabaseCount('submissions', 0);
+
+        // A real Word file is a ZIP archive inside; it is accepted where .docx is allowed.
+        $this->assignment->update(['allowed_types' => 'docx']);
+        $docx = tempnam(sys_get_temp_dir(), 'upl');
+        $zip = new \ZipArchive;
+        $zip->open($docx, \ZipArchive::OVERWRITE);
+        $zip->addFromString('[Content_Types].xml', '<Types/>');
+        $zip->addFromString('word/document.xml', '<w:document/>');
+        $zip->close();
+
+        $this->submit($this->student, ['file' => new UploadedFile($docx, 'laporan.docx', null, null, true)])->assertSessionHasNoErrors();
+        $this->assertSame('laporan.docx', Submission::firstOrFail()->original_name);
+    }
+
+    public function test_renamed_program_is_rejected_even_with_an_allowed_name(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'upl');
+        file_put_contents($path, "MZ\x90\x00\x03\x00\x00\x00\x04\x00\x00\x00\xFF\xFF".str_repeat("\x00", 64).'This program cannot be run in DOS mode.');
+
+        $this->submit($this->student, ['file' => new UploadedFile($path, 'erd.pdf', null, null, true)])->assertSessionHasErrors('file');
+
+        $this->assertDatabaseCount('submissions', 0);
+    }
 }

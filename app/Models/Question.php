@@ -21,7 +21,7 @@ class Question extends Model
 
     public const TYPES = [self::TYPE_MC, self::TYPE_TF, self::TYPE_SHORT, self::TYPE_ESSAY];
 
-    /** Option texts for true/false questions; shown translated (FR-17). */
+    /** Option texts for true/false questions; shown translated (FR-21). */
     public const TRUE_TEXT = 'True';
 
     public const FALSE_TEXT = 'False';

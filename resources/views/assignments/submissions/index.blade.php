@@ -1,8 +1,16 @@
-{{-- Every student's submission for one assignment, for grading (FR-16). --}}
+{{-- Every student's submission for one assignment, for grading, and a ZIP of all of them (FR-16). --}}
 @use('App\Support\Score')
 <x-layouts.app :title="__('Submissions').' · '.$assignment->title">
     <x-page-header :title="__('Submissions')" :subtitle="$assignment->title.' · '.$course->code"
-                   :back="route('courses.assignments.show', [$course, $assignment])" />
+                   :back="route('courses.assignments.show', [$course, $assignment])">
+        @if ($submittedCount > 0)
+            <x-slot:actions>
+                <a href="{{ route('courses.assignments.submissions.download', [$course, $assignment]) }}" class="btn btn-secondary">
+                    <x-icon name="download" class="h-4 w-4" /> {{ __('Download all (ZIP)') }}
+                </a>
+            </x-slot:actions>
+        @endif
+    </x-page-header>
 
     @php
         $tabs = ['all' => __('All'), 'ungraded' => __('To grade'), 'missing' => __('Not submitted')];
@@ -77,4 +85,6 @@
             </tbody>
         </table>
     </div>
+
+    {{ $rows->links() }}
 </x-layouts.app>

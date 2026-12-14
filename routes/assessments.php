@@ -25,16 +25,17 @@ Route::scopeBindings()->prefix('/courses/{course}/assignments/{assignment}')->na
     Route::get('/submissions/{submission}/file', [SubmissionController::class, 'file'])->name('submissions.file');
 
     Route::get('/submissions', [GradingController::class, 'index'])->name('submissions.index');
+    Route::get('/submissions/download', [GradingController::class, 'download'])->name('submissions.download');   // above {submission}
     Route::get('/submissions/{submission}', [GradingController::class, 'show'])->name('submissions.show');
     Route::put('/submissions/{submission}/grade', [GradingController::class, 'update'])->name('submissions.grade');
 });
 
-// Question bank (FR-17)
+// Question bank (FR-21)
 Route::resource('courses.questions', QuestionController::class)->except('show')->scoped();
 Route::post('/courses/{course}/questions/{question}/duplicate', [QuestionController::class, 'duplicate'])
     ->name('courses.questions.duplicate')->scopeBindings();
 
-// Quizzes (FR-20) and their questions from the bank
+// Quizzes (FR-17) and their questions from the bank
 Route::resource('courses.quizzes', QuizController::class)->except('index')->scoped();
 Route::scopeBindings()->prefix('/courses/{course}/quizzes/{quiz}/questions')->name('courses.quizzes.questions.')
     ->controller(QuizQuestionController::class)->group(function () {
@@ -44,7 +45,7 @@ Route::scopeBindings()->prefix('/courses/{course}/quizzes/{quiz}/questions')->na
         Route::post('/{question}/move', 'move')->name('move');
     });
 
-// Taking a quiz (FR-18, FR-20)
+// Taking a quiz (FR-17, FR-18, FR-20)
 Route::scopeBindings()->prefix('/courses/{course}/quizzes/{quiz}/attempts')->name('courses.quizzes.attempts.')
     ->controller(QuizAttemptController::class)->group(function () {
         Route::post('/', 'store')->name('store');

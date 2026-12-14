@@ -12,7 +12,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /**
- * Pick, order and remove the questions of a quiz from the course question bank (FR-17, FR-20).
+ * Pick, order and remove the questions of a quiz from the course question bank (FR-21, FR-17).
  * After the first attempt the list is frozen, so every student answers the same questions.
  */
 class QuizQuestionController extends Controller

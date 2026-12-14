@@ -53,7 +53,9 @@
     <div class="card card-body text-[14px] text-ios-secondary">
         {{ __('You can hand in your work from :date.', ['date' => local_time($assignment->open_at)]) }}
     </div>
-@elseif (! $submission?->isGraded())
+@elseif ($submission && ! $submission->isGraded() && $assignment->isPastDue())
+    <p class="mt-3 text-[13px] text-ios-secondary">{{ __('The due date has passed, so your submission can no longer be changed.') }}</p>
+@elseif (! $submission || $submission->canBeReplaced())
     @php $accept = collect($assignment->uploadExtensions())->map(fn ($t) => '.'.$t)->join(','); @endphp
     <form method="POST" action="{{ route('courses.assignments.submit', [$course, $assignment]) }}" enctype="multipart/form-data"
           @class(['card card-body', 'mt-3' => $submission])>
@@ -62,7 +64,7 @@
 
         @if ($assignment->isPastDue())
             <p class="mb-3 rounded-ios-sm bg-ios-orange/15 px-3 py-2 text-[13px] text-[#c93400]">
-                {{ __('The due date has passed. Work you send now is marked late.') }}
+                {{ __('The due date has passed. You can still hand in once; it is marked late and cannot be changed afterwards.') }}
             </p>
         @endif
 

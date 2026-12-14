@@ -13,7 +13,7 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 /**
- * The course question bank (FR-17): multiple choice (one right answer), true/false,
+ * The course question bank (FR-21): multiple choice (one right answer), true/false,
  * short answer and essay. Quizzes pick their questions from here.
  * Questions that students have already answered are locked; lecturers duplicate them instead.
  */
@@ -32,7 +32,7 @@ class QuestionController extends Controller
             ->withCount(['quizzes', 'answers'])
             ->with('options')
             ->latest('id')
-            ->paginate(30)
+            ->paginate(25)                        // NFR-05
             ->withQueryString();
 
         return view('questions.index', [

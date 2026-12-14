@@ -14,7 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
-/** Quiz settings and picking questions from the bank (FR-20). */
+/** Quiz settings and picking questions from the bank (FR-17). */
 class QuizTest extends TestCase
 {
     use RefreshDatabase;

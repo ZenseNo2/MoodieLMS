@@ -1,4 +1,4 @@
-{{-- Quiz settings, shared by create and edit (FR-20). Times are typed in Asia/Jakarta. --}}
+{{-- Quiz settings, shared by create and edit (FR-17). Times are typed in Asia/Jakarta. --}}
 @use('App\Models\Quiz')
 @use('App\Support\FormTime')
 @csrf

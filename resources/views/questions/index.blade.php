@@ -1,4 +1,4 @@
-{{-- The course question bank (FR-17). --}}
+{{-- The course question bank (FR-21). --}}
 @use('App\Models\Question')
 @use('App\Support\Score')
 <x-layouts.app :title="__('Question bank').' · '.$course->code">

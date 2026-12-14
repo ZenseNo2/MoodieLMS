@@ -49,7 +49,7 @@ class QuizAttempt extends Model
         return $query->whereNull('finished_at');
     }
 
-    // ---- Time (FR-20) ----------------------------------------------------------
+    // ---- Time (FR-17) ----------------------------------------------------------
 
     public function isFinished(): bool
     {

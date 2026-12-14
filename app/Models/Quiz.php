@@ -41,7 +41,7 @@ class Quiz extends Model
         return $this->hasMany(QuizAttempt::class);
     }
 
-    // ---- Availability (FR-20) ------------------------------------------------
+    // ---- Availability (FR-17) ------------------------------------------------
 
     public function hasOpened(): bool
     {

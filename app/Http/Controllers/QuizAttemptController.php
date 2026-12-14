@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Students take quizzes (FR-18, FR-20): start or resume, autosave, hand in, see the result.
+ * Students take quizzes (FR-17, FR-18): start or resume, autosave, hand in, see the result.
  * Lecturers can open any attempt read-only. The rules live in QuizAttemptService.
  */
 class QuizAttemptController extends Controller

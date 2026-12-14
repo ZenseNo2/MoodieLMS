@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Assignment;
 use App\Models\Course;
 use App\Models\Submission;
+use App\Rules\AllowedUploadType;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -12,9 +13,10 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * Students hand in an assignment (FR-15): a file, an online text, or both.
- * One submission per student; sending again replaces it until it is graded.
- * Work sent after the due date is accepted and marked late.
- * Files sit on the private `local` disk under submissions/{assignment_id}.
+ * One submission per student; sending again replaces it until the due date (and until it is graded).
+ * A first submission after the due date is still accepted and marked late.
+ * Uploads are checked by extension and by content type (NFR-03) and sit on the private `local` disk
+ * under submissions/{assignment_id}.
  */
 class SubmissionController extends Controller
 {
@@ -36,8 +38,14 @@ class SubmissionController extends Controller
             return $back->with('error', __('Your work has been graded and can no longer be changed.'));
         }
 
+        if ($submission && $assignment->isPastDue()) {
+            return $back->with('error', __('The due date has passed, so your submission can no longer be changed.'));
+        }
+
+        $types = $assignment->uploadExtensions();
         $data = $request->validate([
-            'file' => ['nullable', 'file', 'extensions:'.implode(',', $assignment->uploadExtensions()),
+            // Both the file name and the content must be an allowed type (NFR-03).
+            'file' => ['nullable', 'file', 'extensions:'.implode(',', $types), new AllowedUploadType($types),
                 'max:'.config('moodie.assignments.max_file_kb')],
             'text' => ['nullable', 'string', 'max:20000'],
         ]);

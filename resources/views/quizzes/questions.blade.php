@@ -1,4 +1,4 @@
-{{-- Pick and order a quiz's questions from the course question bank (FR-17, FR-20). --}}
+{{-- Pick and order a quiz's questions from the course question bank (FR-21, FR-17). --}}
 @use('App\Models\Question')
 @use('App\Support\Score')
 <x-layouts.app :title="__('Questions').' · '.$quiz->title">

@@ -15,7 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
-/** Students take quizzes; multiple choice and true/false are graded automatically (FR-18, FR-20). */
+/** Students take quizzes; multiple choice and true/false are graded automatically (FR-17, FR-18, FR-20). */
 class QuizAttemptTest extends TestCase
 {
     use RefreshDatabase;

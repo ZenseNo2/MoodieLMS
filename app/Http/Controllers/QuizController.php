@@ -14,7 +14,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /**
- * Quizzes inside course sections (FR-20): settings and the quiz page.
+ * Quizzes inside course sections (FR-17): settings and the quiz page.
  * Questions come from the course question bank (QuizQuestionController);
  * students take the quiz through QuizAttemptController.
  */
@@ -71,7 +71,7 @@ class QuizController extends Controller
             'questions' => $canManage ? $quiz->questions()->with('options')->get() : collect(),
             'questionCount' => $quiz->questions()->count(),
             'totalPoints' => $quiz->totalPoints(),
-            // The signed-in student's attempts (FR-20)
+            // The signed-in student's attempts (FR-17)
             'canAttempt' => $canAttempt,
             'myAttempts' => $canAttempt ? $quiz->attempts()->where('user_id', $user->id)->oldest('id')->get() : collect(),
             'startBlockedBy' => $canAttempt ? $attempts->cannotStartReason($quiz, $user) : null,

@@ -1,5 +1,5 @@
 {{--
-    Question form, shared by create and edit (FR-17).
+    Question form, shared by create and edit (FR-21).
     The answer fields for each type sit in <fieldset data-question-type="…">; a small script shows the one that fits.
 --}}
 @use('App\Models\Question')
