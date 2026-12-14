@@ -70,6 +70,9 @@ class QuizController extends Controller
             // Only lecturers see the questions here; students see them when they take the quiz.
             'questions' => $canManage ? $quiz->questions()->with('options')->get() : collect(),
             'questionCount' => $quiz->questions()->count(),
+            'toGradeCount' => $canManage
+                ? $quiz->attempts()->finished()->whereHas('answers', fn ($a) => $a->whereNull('points_awarded'))->count()
+                : 0,
             'totalPoints' => $quiz->totalPoints(),
             // The signed-in student's attempts (FR-17)
             'canAttempt' => $canAttempt,

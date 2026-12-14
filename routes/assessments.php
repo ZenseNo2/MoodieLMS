@@ -6,6 +6,7 @@ use App\Http\Controllers\GradingController;
 use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\QuizAttemptController;
 use App\Http\Controllers\QuizController;
+use App\Http\Controllers\QuizGradingController;
 use App\Http\Controllers\QuizQuestionController;
 use App\Http\Controllers\SubmissionController;
 use Illuminate\Support\Facades\Route;
@@ -53,6 +54,13 @@ Route::scopeBindings()->prefix('/courses/{course}/quizzes/{quiz}/attempts')->nam
         Route::get('/preview', 'preview')->name('preview');
         Route::get('/{attempt}', 'show')->name('show');
         Route::post('/{attempt}', 'save')->name('save');
+    });
+
+// Lecturers grade short answers and essays (FR-19)
+Route::scopeBindings()->prefix('/courses/{course}/quizzes/{quiz}/attempts')->name('courses.quizzes.attempts.')
+    ->controller(QuizGradingController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::put('/{attempt}/grade', 'grade')->name('grade');
     });
 
 // Grades (FR-22 to FR-24): lecturers see everyone and export, students see their own

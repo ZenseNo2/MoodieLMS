@@ -1,6 +1,7 @@
 {{--
     The result of one attempt (FR-18). Students see their own; lecturers see anyone's.
     Students see which answers were right, but the right option is only shown once the quiz has closed.
+    With $canGrade, lecturers give points to short answers and essays here (FR-19).
 --}}
 @use('App\Models\Question')
 @use('App\Support\Score')
@@ -33,6 +34,12 @@
                 <p class="w-full text-[13px] text-ios-secondary">{{ __('The right answers appear here after the quiz closes.') }}</p>
             @endif
         </div>
+
+        @if ($canGrade)
+            <form method="POST" action="{{ route('courses.quizzes.attempts.grade', [$course, $quiz, $attempt]) }}" class="space-y-4">
+                @csrf
+                @method('PUT')
+        @endif
 
         @foreach ($questions as $question)
             @php
@@ -86,8 +93,27 @@
                     @else
                         <p class="text-[13px] text-ios-secondary">{{ __('Not answered') }}</p>
                     @endif
+
+                    @if ($canGrade)
+                        @php $field = 'points.'.$question->id; @endphp
+                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                            <label for="points-{{ $question->id }}" class="text-[14px] font-medium">{{ __('Points') }}</label>
+                            <input id="points-{{ $question->id }}" type="number" name="points[{{ $question->id }}]" step="0.01" min="0"
+                                   max="{{ $question->points }}" value="{{ old($field, $awarded !== null ? Score::format($awarded) : '') }}"
+                                   @class(['input w-28 tabular-nums', 'input-error' => $errors->has($field)])>
+                            <span class="text-[14px] text-ios-secondary">/ {{ Score::format($question->points) }}</span>
+                            @error($field) <p class="error-text w-full">{{ $message }}</p> @enderror
+                        </div>
+                    @endif
                 @endif
             </section>
         @endforeach
+
+        @if ($canGrade)
+                <div class="flex justify-end pb-4">
+                    <button type="submit" class="btn btn-primary"><x-icon name="check" class="h-4 w-4" /> {{ __('Save points') }}</button>
+                </div>
+            </form>
+        @endif
     </div>
 </x-layouts.app>

@@ -7,8 +7,10 @@ use App\Models\Question;
 use App\Models\Quiz;
 use App\Models\QuizAttempt;
 use App\Models\User;
+use App\Support\Score;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Random\Engine\Mt19937;
 use Random\Randomizer;
 
@@ -161,5 +163,52 @@ class QuizAttemptService
     public function recalculate(QuizAttempt $attempt): void
     {
         $attempt->update(['score' => (float) $attempt->answers()->sum('points_awarded')]);
+    }
+
+    /**
+     * The lecturer gives points to short-answer and essay answers (FR-19): [question_id => points].
+     * Multiple choice and true/false keep their automatic points. Returns true when any points changed.
+     *
+     * @throws ValidationException when points are below 0 or above the question's points
+     */
+    public function gradeWritten(QuizAttempt $attempt, array $points): bool
+    {
+        $questions = $attempt->quiz->questions()->get()->keyBy('id');
+        $answers = $attempt->answers()->get()->keyBy('question_id');
+        $changes = [];
+        $errors = [];
+
+        foreach ($points as $questionId => $value) {
+            $question = $questions->get((int) $questionId);
+            if (! $question || $question->isAutoGraded() || $value === null || $value === '') {
+                continue;
+            }
+            if (! is_numeric($value) || $value < 0 || $value > (float) $question->points || round((float) $value, 2) != (float) $value) {
+                $errors['points.'.$question->id] = __('Give between 0 and :max points.', ['max' => Score::format($question->points)]);
+
+                continue;
+            }
+            $changes[$question->id] = round((float) $value, 2);
+        }
+
+        if ($errors) {
+            throw ValidationException::withMessages($errors);
+        }
+
+        $changed = false;
+        DB::transaction(function () use ($attempt, $answers, $changes, &$changed) {
+            foreach ($changes as $questionId => $value) {
+                $answer = $answers->get($questionId)
+                    ?? new AttemptAnswer(['attempt_id' => $attempt->id, 'question_id' => $questionId]);
+                if ($answer->points_awarded === null || (float) $answer->points_awarded !== $value) {
+                    $answer->points_awarded = $value;
+                    $answer->save();
+                    $changed = true;
+                }
+            }
+            $this->recalculate($attempt);
+        });
+
+        return $changed;
     }
 }

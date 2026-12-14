@@ -5,7 +5,11 @@
     <x-page-header :title="$quiz->title" :back="route('courses.show', $course)" :subtitle="$course->code.' · '.$quiz->section->title">
         @if ($canManage)
             <x-slot:actions>
-                <a href="{{ route('courses.quizzes.questions.index', [$course, $quiz]) }}" class="btn btn-primary">
+                <a href="{{ route('courses.quizzes.attempts.index', [$course, $quiz]) }}" class="btn btn-primary">
+                    <x-icon name="check" class="h-4 w-4" /> {{ __('Attempts') }}
+                    @if ($toGradeCount > 0)<span class="count-pill" title="{{ __('To grade') }}">{{ $toGradeCount }}</span>@endif
+                </a>
+                <a href="{{ route('courses.quizzes.questions.index', [$course, $quiz]) }}" class="btn btn-secondary">
                     <x-icon name="list" class="h-4 w-4" /> {{ __('Questions') }} <span class="tabular-nums opacity-80">{{ $questionCount }}</span>
                 </a>
                 @if ($questionCount > 0)

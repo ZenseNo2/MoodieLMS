@@ -7,6 +7,7 @@ use App\Models\Assignment;
 use App\Models\Course;
 use App\Models\Material;
 use App\Models\Quiz;
+use App\Models\QuizAttempt;
 use App\Models\Submission;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -19,6 +20,7 @@ use Illuminate\Notifications\Notification;
  *   CourseActivityNotification::newAssignment($assignment)
  *   CourseActivityNotification::newQuiz($quiz)
  *   CourseActivityNotification::gradeReleased($submission)
+ *   CourseActivityNotification::quizGraded($attempt)
  *   CourseActivityNotification::newAnnouncement($announcement)
  *
  * Titles are stored as translation keys plus parameters, so each user sees them in their own language.
@@ -66,6 +68,16 @@ class CourseActivityNotification extends Notification
         $course = $assignment->section->course;
 
         return new self('grade', $course->id, $course->name, 'Your grade for :title is out', ['title' => $assignment->title],
+            $url ?? self::courseUrl($course));
+    }
+
+    /** The lecturer finished grading the written answers of a quiz attempt (FR-19). */
+    public static function quizGraded(QuizAttempt $attempt, ?string $url = null): self
+    {
+        $quiz = $attempt->quiz;
+        $course = $quiz->section->course;
+
+        return new self('grade', $course->id, $course->name, 'Your grade for :title is out', ['title' => $quiz->title],
             $url ?? self::courseUrl($course));
     }
 

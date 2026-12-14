@@ -71,6 +71,9 @@ class QuizAttemptController extends Controller
             // Right answers stay hidden from students until the quiz closes, so they cannot be passed around.
             'showRightAnswers' => ! $isOwner || $quiz->isClosed(),
             'totalPoints' => $questions->sum('points'),
+            // Lecturers grade short answers and essays on this page (FR-19).
+            'canGrade' => ! $isOwner && $attempt->isFinished() && $request->user()->can('manage', $course)
+                && $questions->contains(fn ($q) => ! $q->isAutoGraded()),
         ]);
     }
 
