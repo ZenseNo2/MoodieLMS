@@ -1,5 +1,6 @@
 {{--
-    Course home: sections (FR-08), assignments from Member C (courses._activities) and the latest announcements.
+    Course home: sections with materials (FR-08, FR-12, FR-13), assignments and quizzes from Member C
+    (courses._activities) and the latest announcements (FR-25).
     The whiteboard placeholder is replaced in a later step (FR-33).
 --}}
 <x-layouts.app :title="$course->name">
@@ -12,6 +13,7 @@
                 <x-icon name="chat" class="h-4 w-4" /> {{ __('Class chat') }}
                 @if ($unreadChat > 0)<span class="count-pill">{{ $unreadChat }}</span>@endif
             </a>
+            <a href="{{ route('courses.forum.index', $course) }}" class="btn btn-secondary"><x-icon name="list" class="h-4 w-4" /> {{ __('Forum') }}</a>
             <a href="{{ route('courses.participants.index', $course) }}" class="btn btn-secondary"><x-icon name="users" class="h-4 w-4" /> {{ __('Participants') }}</a>
             @if ($canManage)
                 <a href="{{ route('courses.edit', $course) }}" class="btn btn-secondary"><x-icon name="cog" class="h-4 w-4" /> {{ __('Edit course') }}</a>
@@ -79,7 +81,35 @@
                             </form>
                         @endif
 
+                        {{-- Materials (FR-12, FR-13) --}}
+                        @foreach ($section->materials as $material)
+                            <a href="{{ route('courses.materials.show', [$course, $material]) }}" class="list-row list-row-link pl-6 sm:pl-12">
+                                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-ios-sm bg-ios-green/15 text-[#248a3d]">
+                                    <x-icon :name="match ($material->type) { 'file' => 'download', 'page' => 'book', default => 'globe' }" class="h-4 w-4" />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <p class="truncate text-[15px]">{{ $material->title }}</p>
+                                    <p class="text-[13px] text-ios-secondary">
+                                        @if ($material->type === 'file') {{ __('File') }} · {{ $material->original_name }}
+                                        @elseif ($material->type === 'page') {{ __('Text page') }}
+                                        @elseif ($material->youtubeId()) {{ __('YouTube video') }}
+                                        @else {{ __('Link') }}
+                                        @endif
+                                    </p>
+                                </div>
+                                <x-icon name="chevron-right" class="h-4 w-4 shrink-0 text-ios-tertiary" />
+                            </a>
+                        @endforeach
+
                         @include('courses._activities', ['section' => $section])
+
+                        @if ($canManage)
+                            <div class="list-row flex-wrap gap-1 py-1.5 pl-6 sm:pl-12">
+                                <a href="{{ route('courses.materials.create', [$course, 'section' => $section->id, 'type' => 'file']) }}" class="btn btn-plain btn-sm"><x-icon name="upload" class="h-4 w-4" /> {{ __('File') }}</a>
+                                <a href="{{ route('courses.materials.create', [$course, 'section' => $section->id, 'type' => 'link']) }}" class="btn btn-plain btn-sm"><x-icon name="globe" class="h-4 w-4" /> {{ __('Link or YouTube') }}</a>
+                                <a href="{{ route('courses.materials.create', [$course, 'section' => $section->id, 'type' => 'page']) }}" class="btn btn-plain btn-sm"><x-icon name="book" class="h-4 w-4" /> {{ __('Text page') }}</a>
+                            </div>
+                        @endif
 
                     </div>
                 @empty
@@ -102,7 +132,12 @@
         </section>
 
         <section>
-            <h2 class="section-title">{{ __('Announcements') }}</h2>
+            <div class="flex items-baseline justify-between">
+                <h2 class="section-title">{{ __('Announcements') }}</h2>
+                <a href="{{ route('courses.announcements.index', $course) }}" class="text-[14px] text-ios-blue hover:underline">
+                    {{ $canManage ? __('Post or see all') : __('See all') }}
+                </a>
+            </div>
             <div class="card overflow-hidden">
                 @forelse ($course->announcements as $announcement)
                     <div class="list-row items-start">

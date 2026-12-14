@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserImportController;
+use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\CalendarController;
@@ -11,7 +12,9 @@ use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EnrollmentController;
+use App\Http\Controllers\ForumController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SectionController;
@@ -77,7 +80,22 @@ Route::middleware('auth')->group(function () {
         Route::get('/participants', [EnrollmentController::class, 'index'])->name('participants.index');
         Route::post('/participants', [EnrollmentController::class, 'store'])->name('participants.store');
         Route::delete('/participants/{user}', [EnrollmentController::class, 'destroy'])->name('participants.destroy')->withoutScopedBindings();
+
+        // Materials (FR-12, FR-13)
+        Route::get('/materials/{material}/file', [MaterialController::class, 'file'])->name('materials.file');
+
+        // Announcements (FR-25) and forum (FR-26)
+        Route::get('/announcements', [AnnouncementController::class, 'index'])->name('announcements.index');
+        Route::post('/announcements', [AnnouncementController::class, 'store'])->name('announcements.store');
+        Route::delete('/announcements/{announcement}', [AnnouncementController::class, 'destroy'])->name('announcements.destroy');
+
+        Route::get('/forum', [ForumController::class, 'index'])->name('forum.index');
+        Route::post('/forum', [ForumController::class, 'store'])->name('forum.store');
+        Route::get('/forum/{forumPost}', [ForumController::class, 'show'])->name('forum.show');
+        Route::post('/forum/{forumPost}/replies', [ForumController::class, 'reply'])->name('forum.reply');
+        Route::delete('/forum/{forumPost}', [ForumController::class, 'destroy'])->name('forum.destroy');
     });
+    Route::resource('courses.materials', MaterialController::class)->except('index')->scoped();
 
     // Class chat (FR-36 to FR-38)
     Route::prefix('/courses/{course}/chat')->name('courses.chat.')->controller(ChatController::class)->group(function () {

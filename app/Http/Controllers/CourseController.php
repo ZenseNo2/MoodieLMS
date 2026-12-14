@@ -13,7 +13,7 @@ use Illuminate\View\View;
 
 /**
  * Courses (FR-07, FR-09): list, create, edit, hide and archive, and the course home with
- * its sections (FR-08) and the latest announcements.
+ * its sections and materials (FR-08, FR-12) and the latest announcements (FR-25).
  */
 class CourseController extends Controller
 {
@@ -75,7 +75,7 @@ class CourseController extends Controller
         abort_unless($course->is_visible || $canManage, 403);
 
         $course->load([
-            'lecturers:id,name', 'sections',
+            'lecturers:id,name', 'sections', 'sections.materials',
             // Member C: assignments under each section, with "submitted" for the signed-in student
             'sections.assignments' => fn ($q) => $q->orderBy('id')
                 ->withExists(['submissions as submitted' => fn ($s) => $s->where('user_id', $request->user()->id)]),
