@@ -6,6 +6,8 @@ use App\Models\Announcement;
 use App\Models\Assignment;
 use App\Models\Course;
 use App\Models\Material;
+use App\Models\Quiz;
+use App\Models\QuizAttempt;
 use App\Models\Submission;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -16,7 +18,9 @@ use Illuminate\Notifications\Notification;
  *
  *   CourseActivityNotification::newMaterial($material)
  *   CourseActivityNotification::newAssignment($assignment)
+ *   CourseActivityNotification::newQuiz($quiz)
  *   CourseActivityNotification::gradeReleased($submission)
+ *   CourseActivityNotification::quizGraded($attempt)
  *   CourseActivityNotification::newAnnouncement($announcement)
  *
  * Titles are stored as translation keys plus parameters, so each user sees them in their own language.
@@ -26,7 +30,7 @@ class CourseActivityNotification extends Notification
     use Queueable;
 
     public function __construct(
-        public string $kind,                 // material | assignment | grade | announcement
+        public string $kind,                 // material | assignment | quiz | grade | announcement
         public int $courseId,
         public string $courseName,
         public string $titleKey,             // English source string, translated at render time
@@ -50,12 +54,30 @@ class CourseActivityNotification extends Notification
             $url ?? self::courseUrl($course));
     }
 
+    public static function newQuiz(Quiz $quiz, ?string $url = null): self
+    {
+        $course = $quiz->section->course;
+
+        return new self('quiz', $course->id, $course->name, 'New quiz: :title', ['title' => $quiz->title],
+            $url ?? self::courseUrl($course));
+    }
+
     public static function gradeReleased(Submission $submission, ?string $url = null): self
     {
         $assignment = $submission->assignment;
         $course = $assignment->section->course;
 
         return new self('grade', $course->id, $course->name, 'Your grade for :title is out', ['title' => $assignment->title],
+            $url ?? self::courseUrl($course));
+    }
+
+    /** The lecturer finished grading the written answers of a quiz attempt (FR-19). */
+    public static function quizGraded(QuizAttempt $attempt, ?string $url = null): self
+    {
+        $quiz = $attempt->quiz;
+        $course = $quiz->section->course;
+
+        return new self('grade', $course->id, $course->name, 'Your grade for :title is out', ['title' => $quiz->title],
             $url ?? self::courseUrl($course));
     }
 

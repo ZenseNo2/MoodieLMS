@@ -12,6 +12,7 @@
 
     @php
         $icons = ['material' => ['file', 'bg-ios-blue/10 text-ios-blue'], 'assignment' => ['clock', 'bg-ios-indigo/10 text-ios-indigo'],
+                  'quiz' => ['list', 'bg-ios-orange/15 text-ios-orange'],
                   'grade' => ['check', 'bg-ios-green/15 text-ios-green'], 'announcement' => ['megaphone', 'bg-ios-orange/15 text-ios-orange']];
     @endphp
 

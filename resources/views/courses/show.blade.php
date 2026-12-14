@@ -7,6 +7,7 @@
     <x-page-header :title="$course->name" :back="route('courses.index')"
                    :subtitle="$course->code.' · '.$course->semester.' · '.($course->lecturers->pluck('name')->join(', ') ?: __('No lecturer yet'))">
         <x-slot:actions>
+            @include('courses._assessment-links')
             <a href="{{ route('courses.chat.index', $course) }}" class="btn btn-secondary">
                 <x-icon name="chat" class="h-4 w-4" /> {{ __('Class chat') }}
                 @if ($unreadChat > 0)<span class="count-pill">{{ $unreadChat }}</span>@endif

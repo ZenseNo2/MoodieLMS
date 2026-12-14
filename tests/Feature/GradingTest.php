@@ -12,8 +12,10 @@ use App\Notifications\CourseActivityNotification;
 use App\Support\Score;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
+use ZipArchive;
 
 /** Lecturers grade assignment submissions with score and feedback (FR-16). */
 class GradingTest extends TestCase
@@ -194,6 +196,50 @@ class GradingTest extends TestCase
             ->assertOk()
             ->assertSee($this->url('/submissions'))
             ->assertSee($this->url('/submissions?filter=ungraded'));
+    }
+
+    public function test_lecturer_downloads_every_submission_as_one_zip(): void
+    {
+        Storage::fake('local');
+        Storage::disk('local')->put('submissions/'.$this->assignment->id.'/abc.pdf', '%PDF ani');
+        $this->submissionBy($this->ani, ['file_path' => 'submissions/'.$this->assignment->id.'/abc.pdf', 'original_name' => 'erd ani.pdf', 'text' => null]);
+        $this->submissionBy($this->budi, ['text' => 'Link: github.com/budi', 'is_late' => true]);
+
+        $response = $this->actingAs($this->lecturer)->get($this->url('/submissions/download'))->assertOk();
+        $this->assertStringContainsString('submissions.zip', $response->headers->get('content-disposition'));
+
+        $zip = new ZipArchive;
+        $this->assertTrue($zip->open($response->baseResponse->getFile()->getPathname()));
+        $aniFile = $this->ani->nrp_nip.' - Ani Lestari/erd ani.pdf';
+        $budiText = $this->budi->nrp_nip.' - Budi Santoso (late)/online-text.txt';
+        $entries = collect(range(0, $zip->numFiles - 1))->map(fn ($i) => $zip->getNameIndex($i))->all();
+        $this->assertEqualsCanonicalizing([$aniFile, $budiText], $entries);
+        $this->assertSame('%PDF ani', $zip->getFromName($aniFile));
+        $this->assertSame('Link: github.com/budi', $zip->getFromName($budiText));
+        $zip->close();
+    }
+
+    public function test_zip_download_is_for_lecturers_and_needs_submissions(): void
+    {
+        $this->actingAs($this->lecturer)->from($this->url('/submissions'))->get($this->url('/submissions/download'))
+            ->assertRedirect($this->url('/submissions'))->assertSessionHas('error');
+
+        $this->submissionBy($this->ani);
+        $this->actingAs($this->ani)->get($this->url('/submissions/download'))->assertForbidden();
+        $this->actingAs(User::factory()->lecturer()->create())->get($this->url('/submissions/download'))->assertForbidden();
+    }
+
+    public function test_submissions_table_shows_25_students_per_page(): void
+    {
+        foreach (range(1, 27) as $n) {
+            $this->course->members()->attach(User::factory()->create(['name' => sprintf('Zz Mahasiswa %02d', $n)])->id,
+                ['role_in_course' => Enrollment::ROLE_STUDENT, 'enrolled_at' => now()]);
+        }
+
+        $this->actingAs($this->lecturer)->get($this->url('/submissions'))
+            ->assertOk()->assertSee('Zz Mahasiswa 22')->assertDontSee('Zz Mahasiswa 23');
+        $this->actingAs($this->lecturer)->get($this->url('/submissions?page=2'))
+            ->assertOk()->assertSee('Zz Mahasiswa 23')->assertSee('Zz Mahasiswa 27');
     }
 
     public function test_score_format(): void
