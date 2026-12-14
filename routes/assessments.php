@@ -3,6 +3,8 @@
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\GradingController;
 use App\Http\Controllers\QuestionController;
+use App\Http\Controllers\QuizController;
+use App\Http\Controllers\QuizQuestionController;
 use App\Http\Controllers\SubmissionController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,3 +32,13 @@ Route::scopeBindings()->prefix('/courses/{course}/assignments/{assignment}')->na
 Route::resource('courses.questions', QuestionController::class)->except('show')->scoped();
 Route::post('/courses/{course}/questions/{question}/duplicate', [QuestionController::class, 'duplicate'])
     ->name('courses.questions.duplicate')->scopeBindings();
+
+// Quizzes (FR-20) and their questions from the bank
+Route::resource('courses.quizzes', QuizController::class)->except('index')->scoped();
+Route::scopeBindings()->prefix('/courses/{course}/quizzes/{quiz}/questions')->name('courses.quizzes.questions.')
+    ->controller(QuizQuestionController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->name('store');
+        Route::delete('/{question}', 'destroy')->name('destroy');
+        Route::post('/{question}/move', 'move')->name('move');
+    });

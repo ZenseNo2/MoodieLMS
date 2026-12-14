@@ -205,6 +205,11 @@ return [
         'max_score' => 'maximum score',
         'allowed_types' => 'file types',
         'allowed_types.*' => 'file type',
+        'close_at' => 'close time',
+        'time_limit_min' => 'time limit',
+        'max_attempts' => 'attempts allowed',
+        'question_ids' => 'questions',
+        'question_ids.*' => 'question',
     ],
 
 ];

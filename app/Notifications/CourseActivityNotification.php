@@ -6,6 +6,7 @@ use App\Models\Announcement;
 use App\Models\Assignment;
 use App\Models\Course;
 use App\Models\Material;
+use App\Models\Quiz;
 use App\Models\Submission;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -16,6 +17,7 @@ use Illuminate\Notifications\Notification;
  *
  *   CourseActivityNotification::newMaterial($material)
  *   CourseActivityNotification::newAssignment($assignment)
+ *   CourseActivityNotification::newQuiz($quiz)
  *   CourseActivityNotification::gradeReleased($submission)
  *   CourseActivityNotification::newAnnouncement($announcement)
  *
@@ -26,7 +28,7 @@ class CourseActivityNotification extends Notification
     use Queueable;
 
     public function __construct(
-        public string $kind,                 // material | assignment | grade | announcement
+        public string $kind,                 // material | assignment | quiz | grade | announcement
         public int $courseId,
         public string $courseName,
         public string $titleKey,             // English source string, translated at render time
@@ -47,6 +49,14 @@ class CourseActivityNotification extends Notification
         $course = $assignment->section->course;
 
         return new self('assignment', $course->id, $course->name, 'New assignment: :title', ['title' => $assignment->title],
+            $url ?? self::courseUrl($course));
+    }
+
+    public static function newQuiz(Quiz $quiz, ?string $url = null): self
+    {
+        $course = $quiz->section->course;
+
+        return new self('quiz', $course->id, $course->name, 'New quiz: :title', ['title' => $quiz->title],
             $url ?? self::courseUrl($course));
     }
 

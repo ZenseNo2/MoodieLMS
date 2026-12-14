@@ -90,5 +90,11 @@ return [
         'options.*' => 'pilihan jawaban',
         'correct' => 'jawaban benar',
         'tf_answer' => 'jawaban benar',
+        'description' => 'deskripsi',
+        'close_at' => 'waktu ditutup',
+        'time_limit_min' => 'batas waktu',
+        'max_attempts' => 'jumlah percobaan',
+        'question_ids' => 'soal',
+        'question_ids.*' => 'soal',
     ],
 ];
