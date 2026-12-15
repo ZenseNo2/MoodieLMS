@@ -184,4 +184,20 @@
     .chat-deleted .chat-bubble {
         @apply bg-transparent text-ios-tertiary italic shadow-none ring-1 ring-ios-separator;
     }
+
+    /* Text page materials rendered from Markdown (FR-13) */
+    .prose-moodie {
+        @apply space-y-3 text-[15px] leading-relaxed break-words;
+    }
+    .prose-moodie h1 { @apply text-[24px] font-bold; }
+    .prose-moodie h2 { @apply text-[20px] font-semibold; }
+    .prose-moodie h3 { @apply text-[17px] font-semibold; }
+    .prose-moodie ul { @apply list-disc pl-6; }
+    .prose-moodie ol { @apply list-decimal pl-6; }
+    .prose-moodie a { @apply text-ios-blue underline underline-offset-2; }
+    .prose-moodie img { @apply max-w-full rounded-ios-sm; }
+    .prose-moodie blockquote { @apply border-l-4 border-ios-separator pl-3 text-ios-secondary; }
+    .prose-moodie code { @apply rounded bg-ios-fill-soft px-1 font-mono text-[13px]; }
+    .prose-moodie pre { @apply overflow-x-auto rounded-ios-sm bg-ios-fill-soft p-3; }
+    .prose-moodie pre code { @apply bg-transparent p-0; }
 }
