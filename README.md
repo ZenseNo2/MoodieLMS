@@ -1,4 +1,4 @@
-<img width="923" height="1008" alt="image" src="https://github.com/user-attachments/assets/8db14690-dc70-4e06-b2b8-fffee16680b0" /># Moodie
+# Moodie
 
 Access our website here : http://alap.taila0eec9.ts.net/login
 
