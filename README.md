@@ -1,4 +1,6 @@
-# Moodie
+<img width="923" height="1008" alt="image" src="https://github.com/user-attachments/assets/8db14690-dc70-4e06-b2b8-fffee16680b0" /># Moodie
+
+Access our website here : http://alap.taila0eec9.ts.net/login
 
 A Moodle-like learning website for our class project: courses, materials, assignments, quizzes, grades,
 a live class whiteboard and a class chat. Built with **Laravel 13**, Blade, Tailwind CSS 4 and **Laravel Reverb**
